@@ -1,0 +1,59 @@
+:root {
+  --x: 50%;
+  --y: 50%;
+}
+
+/* Cursor glow + X shape */
+#cursor-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -5;
+
+  background:
+    /* Horizontal bar */
+    linear-gradient(
+      90deg,
+      transparent 45%,
+      rgba(56, 189, 248, 0.35) 50%,
+      transparent 55%
+    ),
+
+    /* Vertical bar */
+    linear-gradient(
+      0deg,
+      transparent 45%,
+      rgba(56, 189, 248, 0.35) 50%,
+      transparent 55%
+    ),
+
+    /* Cursor radial glow */
+    radial-gradient(
+      700px circle at var(--x) var(--y),
+      rgba(56, 189, 248, 0.18),
+      rgba(2, 6, 23, 0.85) 60%
+    ),
+
+    /* Ambient center glow */
+    radial-gradient(
+      1200px circle at center,
+      rgba(99, 102, 241, 0.06),
+      transparent 70%
+    );
+
+  background-repeat: no-repeat;
+
+  background-position:
+    var(--x) var(--y),
+    var(--x) var(--y),
+    var(--x) var(--y),
+    center;
+
+  background-size:
+    120px 2px,
+    2px 120px,
+    auto,
+    auto;
+
+  will-change: background-position;
+}
